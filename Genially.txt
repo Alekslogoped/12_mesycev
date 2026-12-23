@@ -1,0 +1,7 @@
+<iframe
+  src="https://alekslogoped.github.io/12_mesycev/"
+  title="Как Лисёнок поторопил время — Александра Мирнова"
+  style="width:100%;aspect-ratio:16/10;border:0;display:block"
+  width="1280" height="800"
+  allow="fullscreen; autoplay" allowfullscreen>
+</iframe>

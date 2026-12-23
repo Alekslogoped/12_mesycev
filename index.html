@@ -1,1 +1,54 @@
-
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Как Лисёнок поторопил время · Александра Мирнова</title>
+<link rel="icon" href="assets/clock.webp">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<main>
+<div id="desk" aria-hidden="true"></div>
+<div id="top">
+<div class="bar">
+<button id="home" data-ico="home" aria-label="К обложке"></button>
+<button id="contents" data-ico="index" aria-label="Оглавление"><span id="counter"></span></button>
+</div>
+<div id="caption"></div>
+<div class="bar">
+<button id="music" data-ico="music" aria-label="Музыка"></button>
+<button id="sound" data-ico="effects" aria-label="Звуковые эффекты"></button>
+<button id="full" data-ico="full" aria-label="На весь экран"></button>
+<button id="settings" data-ico="settings" aria-label="Настройки и режим педагога"></button>
+</div>
+</div>
+<div id="stage"><div id="book"></div></div>
+<div id="rotate">Для игры удобнее повернуть экран</div>
+<div id="bottom">
+<div id="landing">
+<select id="mode" aria-label="Как читать книгу"><option value="self">Читаю сам</option><option value="listen">Слушаю сказку</option><option value="play">Читаем и играем</option></select>
+<button id="open" class="primary">Открыть книгу</button>
+<button id="fresh">Начать сначала</button>
+</div>
+<nav aria-label="Управление книгой">
+<button id="prev" data-ico="back" aria-label="Назад"></button>
+<div class="bar">
+<button id="read" data-ico="read" aria-label="Слушать"><span>Слушать</span></button>
+<button id="large" data-ico="large" aria-label="Крупный текст"></button>
+<button id="watch" aria-label="Открыть волшебные часы"><img src="assets/clock.webp" alt=""></button>
+<button id="hint" data-ico="hint" aria-label="Подсказка"><span>Подсказка</span></button>
+<button id="again" data-ico="again" aria-label="Повторить"></button>
+</div>
+<button id="next" data-ico="next" aria-label="Вперёд"></button>
+</nav>
+</div>
+<div id="toast" role="status"></div>
+<dialog id="panel"><button id="dismiss" data-ico="x" aria-label="Закрыть окно"></button><section id="modal"></section></dialog>
+</main>
+<script src="story.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<script src="book.js"></script>
+</body>
+</html>
