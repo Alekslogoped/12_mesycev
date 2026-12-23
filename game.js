@@ -216,9 +216,13 @@ function clockStory(over){
  b.onpointerup=()=>{b.onpointermove=null;hand.style.rotate='';start()}
 }
 function mixups(){
- [['Сосульки на яблоне',78,9,14],['Грибы в сугробе',42,89,12],['Бабочка в снегу',69,12,8],['Земляника на снегу',86,92,17],['Снеговик на лугу',91,37,13]].forEach(([t,x,y,w],i)=>{
- const b=hot(t,x,y,w,()=>{if(!b.disabled){mark(i,b,'magic');say(t,1600);nudge($('play').querySelectorAll('.odd')[i])}},'odd');
+ [['Сосульки на яблоне',78,9,14],['Грибы в сугробе',42.5,89,13],['Бабочка в снегу',69.8,11,8],['Земляника на снегу',87,92,19],['Снеговик на лугу',91,37,13]].forEach(([t,x,y,w],i)=>{
+ const b=hot(t,x,y,w,()=>{if(!b.disabled){mark(i,b,'magic');say(t,1600);nudge($('play').querySelector('[data-id="'+i+'"]'))}},'odd');
  b.dataset.id=i;if(game.done.includes(i)){b.classList.add('found');b.disabled=true}
+ // Несколько изображений одной небылицы дают один ответ.
+ if(!b.disabled)for(const [x2,y2,w2] of ([[[63.5,4,8],[95,13,7],[84,20,6]],[[36.6,72,10]],[],[[70,94,10]],[]][i])){
+ const extra=hot(t,x2,y2,w2,()=>b.click(),'odd');extra.tabIndex=-1;extra.setAttribute('aria-hidden','true')
+ }
  })
 }
 function monthly(won){
@@ -416,7 +420,7 @@ function secrets(){
  break}
  case 2:fox(67,53);spot('bells',79,21,23,'Праздничный пирог',()=>{fly(46,72,31,10,58,11);fly(43,85,28,8,90,8)});shine(90,56,9);light(90,56);break;
  case 3:fox(87,19);lamp(50,32);break;
- case 4:spot('snore',57,20,11,'Медведь');spot('leaves',39,50,11,'Белочка',()=>fly(32,40,51,7,59,62));break;
+ case 4:spot('snore',57,20,11,'Медведь');spot('leaves',43,49,12,'Белочка',()=>fly(32,43,51,7,59,62));break;
  case 5:
  spot('magic',65,36,17,'Осветить тропинку',()=>{
  let a=decor(null,70,49,3,'orb');a.style.background='#fff8ac';
@@ -436,12 +440,14 @@ function secrets(){
  case 16:spot('rain',55,22,15,'Послушать дождик');fox(73,54);spot('snore',88,38,12,'Медведь',()=>fly(33,91,22,5,91,62));break;
  case 17:fox(90,57);spot('bells',91,12,11,'Фонарик',()=>shine(91,13,17));break;
  case 18:{
- const a=decor('clock',73,24,15,'round');a.style.borderRadius='50%';a.style.overflow='hidden';
- spot('tick',73,24,16,'Ход времени',showClock);fox(67,72);
+ const dialX=41.6,dialY=13.2;
+ decor('clock',dialX,dialY,10.8,'round');
+ spot('tick',dialX,dialY,13,'Ход времени',showClock);fox(66.5,59);
  for(let i=0;i<12;i++){
  const angle=i*Math.PI/6;
- const s=decor(null,73+19*Math.sin(angle),41-33*Math.cos(angle),2,'orb');
- s.style.background='hsl('+i*30+' 100% 75%)';s.style.animation='glint 1.8s '+i*.25+'s infinite alternate backwards'
+ const s=decor(null,dialX+6.55*Math.sin(angle),dialY-6.55*99/70*Math.cos(angle),.84,'orb');
+ s.style.background='hsl('+i*30+' 92% 77%)';
+ s.style.animation='glint 1.8s '+i*.25+'s infinite alternate backwards'
  }break}
  case 19:{
  fox(72,47);spot('tick',79,74,10,'Часы на подоконнике',showClock);
