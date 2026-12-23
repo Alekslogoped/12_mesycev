@@ -1,7 +1,7 @@
 # Как Лисёнок поторопил время
 Александра Мирнова · Волшебное путешествие по 12 месяцам · 5–7 лет
 
-[Открыть книгу на GitHub Pages](https://alekslogoped.github.io/12_mesycev/) · [Код для Genially](https://alekslogoped.github.io/12_mesycev/Genially.txt)
+[Открыть книгу на GitHub Pages](https://alekslogoped.github.io/12_mesycev/) · [Материалы для скачивания](https://alekslogoped.github.io/12_mesycev/materials/) · [Код для Genially](https://alekslogoped.github.io/12_mesycev/Genially.txt)
 
 ## Как начать
 
